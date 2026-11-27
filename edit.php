@@ -10,7 +10,7 @@ $commandLama = $koneksi->prepare($queryLama);
 $commandLama->execute([":id_menu_lama" => $id]);
 $result = $commandLama->fetch(PDO::FETCH_ASSOC);
 
-if (isset($_POST['btn-save'])) {
+if (isset($_POST['btn-update'])) {
     $kode_menu = $_POST['kode_menu'];
     $nama_menu = $_POST['nama_menu'];
     $kategori = $_POST['kategori'];
@@ -35,6 +35,7 @@ if (isset($_POST['btn-save'])) {
             ]);
 
             header("Location: index.php");
+
         } catch (PDOException $e) {
             if ($e->errorInfo[1] == 1062) {
                 $error = "Kode '$kode_menu' menu sudah digunakan !";
@@ -176,23 +177,23 @@ if (isset($_POST['btn-save'])) {
         <?php endif; ?>
 
         <form action="" method="POST">
-            <input type="hidden" value="1">
+            <input type="hidden" value="">
 
             <div class="form-group">
                 <label>Kode Menu</label>
-                <input type="text" class="form-control" value="" required>
+                <input type="text" name="kode_menu" class="form-control" value="<?= $result['kode_menu'] ?>" required>
             </div>
 
             <div class="form-group">
                 <label>Nama Menu</label>
-                <input type="text" class="form-control" value="" required>
+                <input type="text" name="nama_menu" class="form-control" value="<?= $result['nama_menu'] ?>" required>
             </div>
 
             <div class="form-group">
                 <label>Kategori Sajian</label>
-                <select class="form-control" required>
-                    <option value="">-- Pilih Kategori --</option>
-                    <option value="Kopi" selected>Kopi</option>
+                <select name="kategori" class="form-control" required>
+                    <option value="<?= $result['kategori'] ?>" selected><?= $result['kategori'] ?></option>
+                    <option value="Kopi">Kopi</option>
                     <option value="Non-Kopi">Non-Kopi</option>
                     <option value="Makanan Ringan">Makanan Ringan</option>
                 </select>
@@ -200,19 +201,20 @@ if (isset($_POST['btn-save'])) {
 
             <div class="form-group">
                 <label>Harga Normal (Rupiah)</label>
-                <input type="number" class="form-control" value="25000" min="1000" required>
+                <input name="harga" type="number" class="form-control" value="<?= $result['harga'] ?>" min="1000" required>
             </div>
 
             <div class="form-group">
                 <label>Status Program Promo</label>
-                <select class="form-control" required>
+                <select name="status_promo" class="form-control" required>
+                    <option value="<?= $result['status_promo'] ?>" selected><?= $result['status_promo'] ?></option>
                     <option value="Tidak">Tidak Ada Promo</option>
-                    <option value="Ya" selected>Promo Aktif (Diskon 10%)</option>
+                    <option value="Ya">Promo Aktif (Diskon 10%)</option>
                 </select>
             </div>
 
             <div class="btn-group">
-                <button type="submit" class="btn-update">Perbarui Menu</button>
+                <button type="submit" name="btn-update" class="btn-update">Perbarui Menu</button>
                 <a href="index.php" class="btn-back">Batal</a>
             </div>
         </form>
