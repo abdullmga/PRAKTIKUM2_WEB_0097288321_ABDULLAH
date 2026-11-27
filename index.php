@@ -1,3 +1,18 @@
+<?php
+
+session_start();
+require 'koneksi/koneksi.php';
+
+$total_menu_terdaftar = 0;
+$total_promo = 0;
+$total_akumulasi_harga = 0;
+
+$query = "SELECT * FROM tb_menu ORDER BY id_menu ASC";
+$command = $koneksi->prepare($query);
+$command->execute();
+$result = $command->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -182,32 +197,27 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <?php foreach($result as $item) :?>
                     <tr>
-                        <td>1</td>
-                        <td><strong>CF-001</strong></td>
-                        <td>Espresso Single Origin Gayo</td>
-                        <td>Kopi</td>
-                        <td>Rp 25.000</td>
+                        <td><?= $item['id_menu'] ?></td>
+                        <td><strong><?= $item['kode_menu'] ?></strong></td>
+                        <td><?= $item['nama_menu'] ?></td>
+                        <td><?= $item['kategori'] ?></td>
+                        <td><?= number_format($item['harga']) ?></td>
+                        <?php if($item['status_promo'] == "Ya") :?>
                         <td><span class="badge badge-promo">Promo 10%</span></td>
-                        <td><strong>Rp 22.500</strong></td>
+                        <td><strong><?php $harga_akhir = $item['harga'] - $item['harga'] * 0.1; ?><?= number_format($harga_akhir) ?></strong></td>
+                        <?php else:?>
+                        <td><span class="badge badge-reguler">Reguler</span></td>
+                        <td><strong><?= number_format( $item['harga']) ?></strong></td>
+                        <?php endif;?>
+                        
                         <td class="action-links">
                             <a href="edit.php?id=1" class="link-edit">Ubah</a>
                             <a href="hapus.php?id=1" class="link-delete" onclick="return confirm('Hapus menu ini?')">Hapus</a>
                         </td>
                     </tr>
-                    <tr>
-                        <td>2</td>
-                        <td><strong>NC-002</strong></td>
-                        <td>Matcha Latte Signature</td>
-                        <td>Non-Kopi</td>
-                        <td>Rp 28.000</td>
-                        <td><span class="badge badge-reguler">Reguler</span></td>
-                        <td><strong>Rp 28.000</strong></td>
-                        <td class="action-links">
-                            <a href="edit.php?id=2" class="link-edit">Ubah</a>
-                            <a href="hapus.php?id=2" class="link-delete" onclick="return confirm('Hapus menu ini?')">Hapus</a>
-                        </td>
-                    </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
