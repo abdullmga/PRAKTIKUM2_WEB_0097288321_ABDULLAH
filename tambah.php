@@ -28,6 +28,7 @@ if (isset($_POST['btn-save'])) {
             ]);
 
             header("Location: index.php");
+            exit;
         } catch (PDOException $e) {
             if ($e->errorInfo[1] == 1062) {
                 $error = "Kode '$kode_menu' menu sudah digunakan !";

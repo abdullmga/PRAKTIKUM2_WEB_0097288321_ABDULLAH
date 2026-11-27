@@ -15,7 +15,6 @@ foreach ($result as $menu) {
     if ($menu['status_promo'] == 'Ya') {
         $totalPromo++;
     }
-
     $totalHarga += $menu['harga'];
 }
 ?>

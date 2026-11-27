@@ -35,6 +35,7 @@ if (isset($_POST['btn-update'])) {
             ]);
 
             header("Location: index.php");
+            exit;
 
         } catch (PDOException $e) {
             if ($e->errorInfo[1] == 1062) {
